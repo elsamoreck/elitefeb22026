@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bounce Back From Rejection Stronger</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(227, 28, 37, 0.18) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            background: var(--red);
+            padding: 14px 32px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-badge span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(44px, 10vw, 105px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 600px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-cue .text {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gray-dark);
+        }
+
+        .scroll-cue .line {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--red), transparent);
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Step Sections */
+        .step {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .step-bg {
+            position: absolute;
+            top: 50px;
+            right: -10px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 320px;
+            line-height: 0.7;
+            color: var(--off-black);
+            opacity: 0.5;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .step-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .step-num {
+            width: 58px;
+            height: 58px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .step-num span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--white);
+        }
+
+        .step-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gray);
+        }
+
+        .step h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            letter-spacing: 1px;
+            line-height: 0.96;
+            margin-bottom: 28px;
+        }
+
+        .step p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .step strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .step em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Action Box */
+        .action-box {
+            background: var(--off-black);
+            margin-top: 36px;
+            overflow: hidden;
+        }
+
+        .action-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            padding: 18px 26px;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .action-content {
+            padding: 20px 26px 26px;
+        }
+
+        .action-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .action-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .action-item .bullet {
+            width: 24px;
+            height: 24px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .action-item p {
+            font-size: 16px;
+            color: var(--off-white);
+            margin: 0;
+            padding-top: 2px;
+        }
+
+        /* Result Box */
+        .result-box {
+            background: rgba(227, 28, 37, 0.08);
+            border-left: 4px solid var(--red);
+            padding: 26px 28px;
+            margin-top: 24px;
+        }
+
+        .result-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        .result-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .cta-content p {
+            font-size: 19px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        .cta-content strong {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .step-bg {
+                font-size: 180px;
+                top: 80px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+            
+            .cta-content h2 {
+                font-size: 28px;
+            }
+            
+            .cta-content p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>UNSTOPPABLE RESILIENCE</span>
+        </div>
+        <h1><span class="accent">BOUNCE BACK<br>FROM REJECTION<br>STRONGER</span></h1>
+        <p class="hero-sub">Rejection destroys weak men and builds strong men. Three steps that transform painful rejections into fuel for becoming undeniable.</p>
+        <div class="scroll-cue">
+            <span class="text">DISCOVER</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>She rejected you. It stings. You feel worthless, undesirable, like you'll never be good enough. You want to hide, give up, or worse—chase harder hoping to change her mind. Most men let rejection destroy them. They spiral into self-pity, question their value, and either quit dating or become desperate. Both paths lead nowhere. Rejection is inevitable—every successful man has been rejected hundreds of times. The difference is how they respond.</p>
+            <p>These three steps transform rejection from crushing defeat into powerful fuel. Instead of wallowing or chasing, you process it quickly, extract the lesson, and use it as motivation to become better. Rejection stops being personal failure and becomes data—information about what to improve. When you master this process, rejection becomes your advantage. While other men crumble, you get stronger. This is how you bounce back faster, harder, and more determined than before.</p>
+        </section>
+
+        <section class="step">
+            <div class="step-bg">01</div>
+            <div class="step-content">
+                <div class="step-header">
+                    <div class="step-num"><span>01</span></div>
+                    <span class="step-tag">STEP ONE</span>
+                </div>
+                <h2>FEEL IT FOR 24 HOURS THEN MOVE ON COMPLETELY</h2>
+                <p>Rejection hurts. Pretending it doesn't is fake stoicism that creates emotional suppression. <strong>Feel the pain fully for 24 hours—acknowledge the disappointment, frustration, or sadness without resistance. Then cut it off completely and move forward.</strong></p>
+                <p>This controlled processing prevents two extremes: suppressing emotions that fester into resentment, and wallowing indefinitely in self-pity that destroys momentum. <em>24 hours is enough to feel and process. After that, continuing to dwell is self-indulgent weakness that serves no purpose.</em></p>
+                <p>Give yourself permission to feel bad for one day. Then wake up on day two and refuse to give her another second of mental energy. She made her choice—now you make yours. You choose to move forward stronger instead of staying stuck in the past.</p>
+                <div class="action-box">
+                    <h3>HOW TO EXECUTE THIS</h3>
+                    <div class="action-content">
+                        <div class="action-item">
+                            <div class="bullet">✓</div>
+                            <p>Day 1: Feel everything. Journal about it. Talk to a friend. Process the disappointment without resistance.</p>
+                        </div>
+                        <div class="action-item">
+                            <div class="bullet">✓</div>
+                            <p>Day 1: No contact with her. No social media stalking. No trying to change her mind. Just feel and process.</p>
+                        </div>
+                        <div class="action-item">
+                            <div class="bullet">✓</div>
+                            <p>Day 2: Wake up and declare it over. "I felt it. Now I'm done." Delete any remaining traces—texts, photos, everything.</p>
+                        </div>
+                        <div class="action-item">
+                            <div class="bullet">✓</div>
+                            <p>Day 2: Hit the gym hard. Channel any remaining emotion into physical intensity. Sweat it out completely.</p>
+                        </div>
+                        <div class="action-item">
+                            <div class="bullet">✓</div>
+                            <p>Day 2: Text one new woman. Not to replace her—to prove to yourself you're moving forward immediately.</p>
+                        </div>
+                        <div class="action-item">
+                            <div class="bullet">✓</div>
+                            <p>Day 3 onward: If you think about her, redirect immediately to goals or other women. Zero indulgence in nostalgia.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-box">
+                    <h3>WHAT THIS CREATES</h3>
+                    <p>Emotional resilience through controlled processing. You acknowledge pain without letting it consume you. This prevents both toxic suppression and destructive wallowing. You prove to yourself that rejection is survivable—which builds confidence for taking more risks. Each rejection processed this way makes you stronger and faster at moving on.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="step">
+            <div class="step-bg">02</div>
+            <div class="step-content">
+                <div class="step-header">
+                    <div class="step-num"><span>02</span></div>
+                    <span class="step-tag">STEP TWO</span>
+                </div>
+                <h2>EXTRACT THE LESSON—IDENTIFY ONE CONCRETE IMPROVEMENT</h2>
+                <p>Most men waste rejection. They either blame her ("She's shallow/crazy") or themselves ("I'm worthless"). Both are useless. <strong>Rejection contains valuable data. Extract one concrete lesson about what to improve—then improve it.</strong></p>
+                <p>This isn't about obsessive self-criticism. It's about honest assessment. Were you too available? Too boring? Poor at escalation? Bad at reading signals? <em>Every rejection reveals something you can get better at. Find it, fix it, and you'll do better next time.</em></p>
+                <p>Sometimes the lesson is "she wasn't right for you"—that's valid too. But usually, there's something you could have done better. Identify it without ego, create a plan to improve it, and implement immediately. This transforms rejection from failure into education.</p>
+                <div class="action-box">
+                    <h3>HOW TO EXECUTE THIS</h3>
+                    <div class="action-content">
+                        <div class="action-item">
+                            <div class="bullet">✓</div>
+                            <p>Ask honestly: Where did this actually go wrong? What could I have done differently to create better results?</p>
+                        </div>
+                        <div class="action-item">
+                            <div class="bullet">✓</div>
+                            <p>Common lessons: Too available (be busier), too boring (build interesting life), poor escalation (be more physical).</p>
+                        </div>
+                        <div class="action-item">
+                            <div class="bullet">✓</div>
+                            <p>Write down one specific thing to improve: "Be less available and text 50% less" or "Escalate physically faster."</p>
+                        </div>
+                        <div class="action-item">
+                            <div class="bullet">✓</div>
+                            <p>Create concrete action plan: If lesson is "be more interesting," book three new experiences this month.</p>
+                        </div>
+                        <div class="action-item">
+                            <div class="bullet">✓</div>
+                            <p>Implement immediately with next woman. Test the improvement. See if results change. Iterate based on outcomes.</p>
+                        </div>
+                        <div class="action-item">
+                            <div class="bullet">✓</div>
+                            <p>Track patterns: If you get rejected for same reason repeatedly, that's your biggest growth opportunity. Attack it.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-box">
+                    <h3>WHAT THIS CREATES</h3>
+                    <p>Continuous improvement through rejection. Each "failure" becomes education that makes you better with the next woman. You stop taking rejection personally and start viewing it as data. This mindset shift is powerful—rejection loses its sting when it's just feedback for optimization. You become antifragile: rejection makes you stronger.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="step">
+            <div class="step-bg">03</div>
+            <div class="step-content">
+                <div class="step-header">
+                    <div class="step-num"><span>03</span></div>
+                    <span class="step-tag">STEP THREE</span>
+                </div>
+                <h2>USE IT AS FUEL—CHANNEL PAIN INTO RELENTLESS SELF-IMPROVEMENT</h2>
+                <p>The biggest mistake after rejection is staying stagnant. You either wallow in defeat or move on without changing anything. <strong>The winning move: use rejection as nuclear fuel to become so much better that rejecting you becomes her biggest regret.</strong></p>
+                <p>This isn't about revenge—it's about transformation. Channel all the frustration, anger, and disappointment into obsessive self-improvement. <em>Hit the gym harder. Advance your career faster. Build your body. Expand your social circle. Become undeniable.</em></p>
+                <p>Six months from now, when she sees what you've become, she'll wonder how she missed it. But by then, you won't care—because you'll be too busy being pursued by better women. This is the ultimate revenge: outgrowing her completely.</p>
+                <div class="action-box">
+                    <h3>HOW TO EXECUTE THIS</h3>
+                    <div class="action-content">
+                        <div class="action-item">
+                            <div class="bullet">✓</div>
+                            <p>Post-rejection: Hit the gym every single day for 30 days. Channel all frustration into physical transformation.</p>
+                        </div>
+                        <div class="action-item">
+                            <div class="bullet">✓</div>
+                            <p>Pursue career advancement aggressively. Use rejection as motivation to build wealth and status relentlessly.</p>
+                        </div>
+                        <div class="action-item">
+                            <div class="bullet">✓</div>
+                            <p>Approach 10 new women in the next 2 weeks. Prove to yourself she's not special—she's just one option.</p>
+                        </div>
+                        <div class="action-item">
+                            <div class="bullet">✓</div>
+                            <p>Invest in yourself: new wardrobe, haircut, skill development. Upgrade everything about your presentation and substance.</p>
+                        </div>
+                        <div class="action-item">
+                            <div class="bullet">✓</div>
+                            <p>Build your social life: attend 3 new social events this month. Expand your network and options dramatically.</p>
+                        </div>
+                        <div class="action-item">
+                            <div class="bullet">✓</div>
+                            <p>Document your transformation. Take photos. Track progress. Six months from now, look back and see how far you've come.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-box">
+                    <h3>WHAT THIS CREATES</h3>
+                    <p>Transformation through adversity. Rejection becomes the catalyst that forces you to level up in every area. You emerge better looking, wealthier, more confident, and more socially connected. When you run into her again—and you will—she'll see what she missed. But you won't care because you're too busy being chased by better options.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="bottom-block">
+            <p>Three steps that transform rejection from crushing defeat into powerful fuel. Feel it for 24 hours then move on completely—process pain without wallowing, refuse to give her mental energy after day one. Extract the lesson—identify one concrete improvement, turn rejection into education, become antifragile through feedback. Use it as fuel—channel pain into relentless self-improvement, transform physically and professionally, become so much better that rejecting you becomes her biggest regret. Rejection doesn't break you. It builds you. Bounce back stronger every single time.</p>
+        </div>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Become Rejection-Proof?</h2>
+                <p>Check the link in my Instagram bio for my <strong>Flirt With Her 2.0</strong> course—the complete system that builds unshakeable confidence and makes rejection powerless.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
